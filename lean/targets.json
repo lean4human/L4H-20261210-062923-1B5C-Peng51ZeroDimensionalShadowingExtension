@@ -24,6 +24,30 @@
           "value": "这个问题考察紧致 Hausdorff 动力系统的跟踪性质能否保证存在仍具有跟踪性质的零维扩张。推论 3.2 在紧致度量情形下建立了这一点。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty source admits the empty extension. For a nonempty source an onto factor requires a nonempty extension. The zeroth iterate is the identity.",
+        "correspondence": {
+          "conclusion": "The extension is compact Hausdorff with a clopen base and a continuous self-map having shadowing. One continuous surjection Y → X commutes with the maps.",
+          "correspondence": "The title and readable original agree with the paper’s general question. Lean’s explicit topology instances and finite-cover predicates express the same quantifier order, and Semiconj expresses π ∘ g = f ∘ π.",
+          "definitions": "Use the clopen base on p. 2, factor and time conventions on p. 4, and Definitions 1.5 and 1.6 on pp. 4–5.",
+          "hypotheses": "The source is compact Hausdorff with a continuous self-map having shadowing. Its topology is arbitrary in Type 0.",
+          "reviewer": "site-review-WOhy6_OUk18foalncGeGy9wKGb1ha4WVUppZnX6bM08",
+          "scope": "This target is Question 5.1. The metric corollary, the inverse-limit conjugacy question in Remark 3.4 and the coherent row-deletion question in Question 5.2 have separately identified scopes.",
+          "source_statement": "Question 5.1 on printed and PDF p. 21 asks whether each compact Hausdorff shadowing system is a factor of some compact zero-dimensional shadowing system."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines each finite-cover predicate explicitly. The independent proof reference is at fixed TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "The two carriers are in Type 0 with separately chosen topologies. Dynamics are continuous self-maps and time is indexed by ℕ, including zero.",
+        "evidence": {
+          "audit_sha256": "27f2883c9d6780b8a16dd929962997e7bfe8913993cb1b9140f09318992d7dd7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41a6351420b19bc8bfebfac5821eaae2f443bec8c82efdbb8f20bbb80538a6b0"
+        },
+        "nonvacuity": "The one-point compact Hausdorff identity system fulfills the source hypotheses, and the identity projection supplies an extension witness for that source.",
+        "preparer": "site-publication-f8e93bed94351343663a00e1db4b0a34e068c603",
+        "reviewer": "site-review-WOhy6_OUk18foalncGeGy9wKGb1ha4WVUppZnX6bM08",
+        "source_sha256": "b29212a8266a53110bf08d99662a1d0b7730587924753c66985ae0531127b841",
+        "target_digest": "6d99e57754fe76799e5590060f4eb05e5624456c5e27b9ae96056943b3c91f50"
+      },
       "source": {
         "authors": [
           "Dekui Peng"
@@ -34,7 +58,7 @@
         "revision": "f8e93bed94351343663a00e1db4b0a34e068c603",
         "sha256": "b29212a8266a53110bf08d99662a1d0b7730587924753c66985ae0531127b841"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d99e57754fe76799e5590060f4eb05e5624456c5e27b9ae96056943b3c91f50"
     }
   }
