@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every compact Hausdorff dynamical system $(X,f)$ with the shadowing property",
+      "id": "source-system",
+      "lean_fragment": "  ∀ (X : Type) (tX : TopologicalSpace X) (cX : @CompactSpace X tX)\n    (hX : @T2Space X tX) (f : X → X),\n    letI := tX\n    letI := cX\n    letI := hX\n    Continuous f → PengShadowing.HasShadowing f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit a compact Hausdorff zero-dimensional dynamical system $(Y,g)$ with the shadowing property",
+      "id": "extension-system",
+      "lean_fragment": "      ∃ (Y : Type) (tY : TopologicalSpace Y) (cY : @CompactSpace Y tY)\n        (hY : @T2Space Y tY) (zY : @ZeroDimensionalSpace Y tY),\n        letI := tY\n        letI := cY\n        letI := hY\n        letI := zY\n        ∃ (τ : Y → Y), Continuous τ ∧ PengShadowing.HasShadowing τ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zero-dimensional means having a base of clopen sets.",
+      "id": "clopen-base",
+      "lean_fragment": "        (hY : @T2Space Y tY) (zY : @ZeroDimensionalSpace Y tY),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a continuous surjection $\\pi:Y\\to X$ satisfying $\\pi\\circ g=f\\circ\\pi$",
+      "id": "factor-map",
+      "lean_fragment": "          ∃ q : Y → X, Continuous q ∧ Function.Surjective q ∧ Semiconj q τ f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Time runs over $n=0,1,\\ldots$, with the zeroth iterate equal to the identity.",
+      "id": "forward-time",
+      "lean_fragment": "def PengShadowing.PseudoOrbit {X : Type*} [TopologicalSpace X] (f : X → X)\n    (C : Finset (Opens X)) (x : ℕ → X) : Prop :=\n  ∀ n, ∃ U ∈ C, f (x n) ∈ U ∧ x (n + 1) ∈ U\n\ndef PengShadowing.Shadows {X : Type*} [TopologicalSpace X] (f : X → X)\n    (C : Finset (Opens X)) (x : ℕ → X) (z : X) : Prop :=\n  ∀ n, ∃ U ∈ C, f^[n] z ∈ U ∧ x n ∈ U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever $(z_n)_{n\\ge 0}$ is a sequence in $Z$ for which $h(z_n)$ and $z_{n+1}$ lie in a common member of $\\mathcal D$ for every $n\\ge 0$",
+      "id": "pseudo-orbit",
+      "lean_fragment": "def PengShadowing.PseudoOrbit {X : Type*} [TopologicalSpace X] (f : X → X)\n    (C : Finset (Opens X)) (x : ℕ → X) : Prop :=\n  ∀ n, ∃ U ∈ C, f (x n) ∈ U ∧ x (n + 1) ∈ U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a point $z\\in Z$ such that $h^n(z)$ and $z_n$ lie in a common member of $\\mathcal C$ for every $n\\ge 0$.",
+      "id": "one-tracing-orbit",
+      "lean_fragment": "def PengShadowing.Shadows {X : Type*} [TopologicalSpace X] (f : X → X)\n    (C : Finset (Opens X)) (x : ℕ → X) (z : X) : Prop :=\n  ∀ n, ∃ U ∈ C, f^[n] z ∈ U ∧ x n ∈ U\n\ndef PengShadowing.HasShadowing {X : Type*} [TopologicalSpace X] (f : X → X) : Prop :=\n  ∀ C : Finset (Opens X), IsOpenCover (fun U : C => U.1) →\n    ∃ D : Finset (Opens X), IsOpenCover (fun U : D => U.1) ∧\n      ∀ x : ℕ → X, PengShadowing.PseudoOrbit f D x → ∃ z, PengShadowing.Shadows f C x z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a continuous self-map $h:Z\\to Z$, shadowing means that for every finite open cover $\\mathcal C$ of $Z$ there is a finite open cover $\\mathcal D$ of $Z$ with the following property. Whenever $(z_n)_{n\\ge 0}$ is a sequence in $Z$ for which $h(z_n)$ and $z_{n+1}$ lie in a common member of $\\mathcal D$ for every $n\\ge 0$, there is a point $z\\in Z$ such that $h^n(z)$ and $z_n$ lie in a common member of $\\mathcal C$ for every $n\\ge 0$.",
+      "id": "finite-cover-shadowing",
+      "lean_fragment": "def PengShadowing.HasShadowing {X : Type*} [TopologicalSpace X] (f : X → X) : Prop :=\n  ∀ C : Finset (Opens X), IsOpenCover (fun U : C => U.1) →\n    ∃ D : Finset (Opens X), IsOpenCover (fun U : D => U.1) ∧\n      ∀ x : ℕ → X, PengShadowing.PseudoOrbit f D x → ∃ z, PengShadowing.Shadows f C x z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8e93bed94351343663a00e1db4b0a34e068c603",
+  "reading": {
+    "en": {
+      "contribution": "The target records the universal extension assertion and formalizes both shadowing hypotheses by finite open covers. The full compact Hausdorff assertion has a pinned Lean refutation, which supplies the disproof direction of this target.",
+      "credit": "Dekui Peng posed Question 5.1 in arXiv:2606.14435v3 and proved the compact metric case in Corollary 3.2. Section 1.1 credits Good and Meddaugh for the finite-cover formulation. The pinned TrureTuring declaration gives the Lean refutation of the universal assertion.",
+      "motivation": "Peng’s metric extension theorem gives a zero-dimensional shadowing extension for every compact metric shadowing system. Question 5.1 asks how far that conclusion extends when the original system is only compact Hausdorff.",
+      "statement": "Does every compact Hausdorff dynamical system $(X,f)$ with the shadowing property admit a compact Hausdorff zero-dimensional dynamical system $(Y,g)$ with the shadowing property and a continuous surjection $\\pi:Y\\to X$ satisfying $\\pi\\circ g=f\\circ\\pi$?",
+      "title": "Peng’s Question 5.1 on zero-dimensional shadowing extensions"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定正向的全称扩张断言，用有限开覆盖表达两个系统的跟踪性质，并要求由扩张到原系统的连续满半共轭。固定的 TrureTuring 声明给出该断言的 Lean 否证。",
+      "credit": "Dekui Peng 在 arXiv:2606.14435v3 提出问题 5.1，并在推论 3.2 证明紧致度量特例。第 1.1 节将有限开覆盖的表述归功于 Good 与 Meddaugh。全称断言的 Lean 否证引用固定版本的 TrureTuring 声明。",
+      "motivation": "Peng 在紧致度量情形构造了仍有跟踪性质的零维扩张。问题 5.1 询问这一结论能否推广到所有具有跟踪性质的紧致 Hausdorff 动力系统。",
+      "statement": "对每个具有跟踪性质的紧致 Hausdorff 动力系统 $(X,f)$，是否都存在一个具有跟踪性质的紧致 Hausdorff 零维动力系统 $(Y,g)$ 和连续满射 $\\pi:Y\\to X$，使得 $\\pi\\circ g=f\\circ\\pi$？",
+      "title": "Peng 的零维跟踪扩张问题 5.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062923-1B5C-Peng51ZeroDimensionalShadowingExtension",
+  "review_scope": {
+    "boundary_cases": "An empty source admits the empty extension. For a nonempty source an onto factor requires a nonempty extension. The zeroth iterate is the identity.",
+    "correspondence": {
+      "conclusion": "The extension is compact Hausdorff with a clopen base and a continuous self-map having shadowing. One continuous surjection Y → X commutes with the maps.",
+      "correspondence": "The title and readable original agree with the paper’s general question. Lean’s explicit topology instances and finite-cover predicates express the same quantifier order, and Semiconj expresses π ∘ g = f ∘ π.",
+      "definitions": "Use the clopen base on p. 2, factor and time conventions on p. 4, and Definitions 1.5 and 1.6 on pp. 4–5.",
+      "hypotheses": "The source is compact Hausdorff with a continuous self-map having shadowing. Its topology is arbitrary in Type 0.",
+      "reviewer": "site-review-WOhy6_OUk18foalncGeGy9wKGb1ha4WVUppZnX6bM08",
+      "scope": "This target is Question 5.1. The metric corollary, the inverse-limit conjugacy question in Remark 3.4 and the coherent row-deletion question in Question 5.2 have separately identified scopes.",
+      "source_statement": "Question 5.1 on printed and PDF p. 21 asks whether each compact Hausdorff shadowing system is a factor of some compact zero-dimensional shadowing system."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines each finite-cover predicate explicitly. The independent proof reference is at fixed TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "The two carriers are in Type 0 with separately chosen topologies. Dynamics are continuous self-maps and time is indexed by ℕ, including zero.",
+    "nonvacuity": "The one-point compact Hausdorff identity system fulfills the source hypotheses, and the identity projection supplies an extension witness for that source.",
+    "preparer": "site-publication-f8e93bed94351343663a00e1db4b0a34e068c603",
+    "reviewer": "site-review-WOhy6_OUk18foalncGeGy9wKGb1ha4WVUppZnX6bM08",
+    "source_sha256": "b29212a8266a53110bf08d99662a1d0b7730587924753c66985ae0531127b841",
+    "target_digest": "6d99e57754fe76799e5590060f4eb05e5624456c5e27b9ae96056943b3c91f50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dekui Peng"
+    ],
+    "locator": "§5.1, “The non-metrizable extension problem,” Question 5.1, printed and PDF p. 21.",
+    "path": "README.md",
+    "prior_credit": "Dekui Peng posed Question 5.1 in the general compact Hausdorff setting and proved the compact metric case in Corollary 3.2. The cited TrureTuring declaration refutes the universal compact Hausdorff assertion in Lean.",
+    "revision": "f8e93bed94351343663a00e1db4b0a34e068c603",
+    "sha256": "b29212a8266a53110bf08d99662a1d0b7730587924753c66985ae0531127b841"
+  },
+  "source_digest": "b29212a8266a53110bf08d99662a1d0b7730587924753c66985ae0531127b841",
+  "sources": {
+    "README.md": {
+      "sha256": "b29212a8266a53110bf08d99662a1d0b7730587924753c66985ae0531127b841"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen TopologicalSpace Set Function\n\ndef PengShadowing.PseudoOrbit {X : Type*} [TopologicalSpace X] (f : X → X)\n    (C : Finset (Opens X)) (x : ℕ → X) : Prop :=\n  ∀ n, ∃ U ∈ C, f (x n) ∈ U ∧ x (n + 1) ∈ U\n\ndef PengShadowing.Shadows {X : Type*} [TopologicalSpace X] (f : X → X)\n    (C : Finset (Opens X)) (x : ℕ → X) (z : X) : Prop :=\n  ∀ n, ∃ U ∈ C, f^[n] z ∈ U ∧ x n ∈ U\n\ndef PengShadowing.HasShadowing {X : Type*} [TopologicalSpace X] (f : X → X) : Prop :=\n  ∀ C : Finset (Opens X), IsOpenCover (fun U : C => U.1) →\n    ∃ D : Finset (Opens X), IsOpenCover (fun U : D => U.1) ∧\n      ∀ x : ℕ → X, PengShadowing.PseudoOrbit f D x → ∃ z, PengShadowing.Shadows f C x z\n\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) (tX : TopologicalSpace X) (cX : @CompactSpace X tX)\n    (hX : @T2Space X tX) (f : X → X),\n    letI := tX\n    letI := cX\n    letI := hX\n    Continuous f → PengShadowing.HasShadowing f →\n      ∃ (Y : Type) (tY : TopologicalSpace Y) (cY : @CompactSpace Y tY)\n        (hY : @T2Space Y tY) (zY : @ZeroDimensionalSpace Y tY),\n        letI := tY\n        letI := cY\n        letI := hY\n        letI := zY\n        ∃ (τ : Y → Y), Continuous τ ∧ PengShadowing.HasShadowing τ ∧\n          ∃ q : Y → X, Continuous q ∧ Function.Surjective q ∧ Semiconj q τ f\n",
+    "state": "preparing",
+    "target_digest": "6d99e57754fe76799e5590060f4eb05e5624456c5e27b9ae96056943b3c91f50"
+  },
+  "target_id": "proposition"
+}

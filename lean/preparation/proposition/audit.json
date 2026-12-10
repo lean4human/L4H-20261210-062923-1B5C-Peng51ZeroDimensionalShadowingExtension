@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes empty, finite, metrizable and nonmetrizable carriers in Lean’s universe zero. The empty carrier has the empty extension.",
+      "clause": "source-system",
+      "conclusion": "The two hypotheses imply the existence of one extension system and one factor map for that particular source system.",
+      "definitions": "The explicit topology and its CompactSpace and T2Space instances express the paper’s definition of a dynamical system on p. 4.",
+      "dependencies": "The source data use Mathlib TopologicalSpace, CompactSpace, T2Space and Continuous together with the target’s HasShadowing predicate.",
+      "hypotheses": "For each chosen X and f, the target separately assumes continuity of f and finite-open-cover shadowing for f.",
+      "nonvacuity": "A one-point system with its identity map satisfies compactness, the Hausdorff axiom, continuity and shadowing.",
+      "quantifiers": "The outer universal quantifier covers the carrier X, each topology on X, the compact and Hausdorff instances for that topology, and each self-map f.",
+      "scope_and_credit": "Peng’s Question 5.1 on p. 21 quantifies over compact Hausdorff systems with shadowing. Corollary 3.2 on p. 13 covers the compact metric case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty Y can serve an empty source. Surjectivity of the factor forces a nonempty Y whenever X is nonempty.",
+      "clause": "extension-system",
+      "conclusion": "The target asks for one extension system with shadowing, and the factor-map witness in the final conjunction uses this same Y and τ.",
+      "definitions": "The published name g denotes the same self-map as Lean τ. The compact Hausdorff and clopen-base conditions refer to the chosen topology on Y.",
+      "dependencies": "The local instances equip Y for Mathlib continuity and the target’s open-cover definitions. The map τ has type Y → Y.",
+      "hypotheses": "The extension packages compactness, Hausdorffness and zero-dimensionality with continuity and the same finite-cover shadowing predicate used for f.",
+      "nonvacuity": "For a zero-dimensional source with shadowing, Y equal to X and the identity factor give witnesses to this instance.",
+      "quantifiers": "The carrier Y, its topology, its compact Hausdorff and zero-dimensional structure, and the map τ are existential witnesses chosen after the source data.",
+      "scope_and_credit": "Peng’s compact zero-dimensional dynamical system on p. 21 inherits Hausdorffness and continuity through the definitions on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Discrete finite carriers and the empty space satisfy the clopen-base condition with their usual topologies.",
+      "clause": "clopen-base",
+      "conclusion": "The upper system has a basis of subsets that are each both open and closed, as specified in the frozen assumptions.",
+      "definitions": "Mathlib ZeroDimensionalSpace is the property that the clopen subsets form a topological basis.",
+      "dependencies": "The explicit ZeroDimensionalSpace instance is tied to tY and the selected topology is used for all upper-system conditions.",
+      "hypotheses": "The target requires compactness and the Hausdorff property separately for the same topology to which the clopen-base condition applies.",
+      "nonvacuity": "Singletons form a clopen base for every nonempty finite discrete carrier, so the topological package has concrete instances.",
+      "quantifiers": "Zero-dimensionality attaches to the single chosen topology on the existential extension carrier Y.",
+      "scope_and_credit": "Peng states the clopen-base meaning on p. 2 before Theorem 1.2 and uses zero-dimensionality upstairs in Question 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-to-empty map satisfies the factor conditions. A map from an empty extension to a nonempty source fails surjectivity.",
+      "clause": "factor-map",
+      "conclusion": "The continuous onto equivariant map takes the upper system to the given source, making the given source a factor of the extension.",
+      "definitions": "The published map π is Lean q. Semiconj q τ f reads pointwise as q (τ y) = f (q y) and gives the displayed composition equality.",
+      "dependencies": "Mathlib Continuous, Function.Surjective and Semiconj encode the three factor-map requirements on the given function.",
+      "hypotheses": "The same map q satisfies continuity for tY and tX, surjectivity onto X, and commutation with the selected dynamics.",
+      "nonvacuity": "The identity on a zero-dimensional shadowing source is continuous and onto and commutes with its own dynamics.",
+      "quantifiers": "After choosing Y and τ the target asks for one map q. Surjectivity ranges over all points of X and semiconjugacy ranges over all points of Y.",
+      "scope_and_credit": "Peng defines factor maps on p. 4 and writes the map from (Y,g) to (X,f) in Question 5.1 on p. 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is present in both relations. The successor index n + 1 remains a natural number for every n.",
+      "clause": "forward-time",
+      "conclusion": "The first transition compares f (x 0) with x 1 and the first tracing comparison pairs the tracing point z with x 0.",
+      "definitions": "The sequence has type ℕ → X and f^[n] denotes the n-fold iterate of f, whose zeroth value is the identity.",
+      "dependencies": "Mathlib function-iterate notation and Lean’s natural-number successor arithmetic supply the time operations.",
+      "hypotheses": "A continuous self-map suffices for every displayed iterate and transition, including application to the initial sequence entry.",
+      "nonvacuity": "The natural-number time domain is inhabited at zero and exact forward orbits provide sequences on every inhabited carrier.",
+      "quantifiers": "Each pseudo-orbit and tracing relation ranges over every natural number n and Lean’s natural numbers include zero.",
+      "scope_and_credit": "Peng specifies ω including zero on p. 4 and uses that index set in both parts of Definition 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial step uses indices zero and one and the control-cover member may vary from that step onward.",
+      "clause": "pseudo-orbit",
+      "conclusion": "Lean’s conjunction of two memberships is equivalent to the two-element set containment in Peng’s Definition 1.5.",
+      "definitions": "A control-cover pseudo-orbit has both h(z_n) and z_{n+1} in one open set at every transition.",
+      "dependencies": "Finset (Opens X), its membership relation and open-set point membership express these transition conditions.",
+      "hypotheses": "The control cover D is selected through HasShadowing as a finite family of opens covering the carrier.",
+      "nonvacuity": "A genuine orbit is a pseudo-orbit for every open cover, because its two entries in each transition coincide and the cover contains that point.",
+      "quantifiers": "For a fixed sequence and control cover, each natural time n has its own existential choice of a cover member.",
+      "scope_and_credit": "Definition 1.5 on p. 4 gives the transition test. Definition 1.6 on p. 5 assigns it to the witnessing control cover.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the tracing orbit contributes z itself. Changing the tracing point with time would change the quantified assertion.",
+      "clause": "one-tracing-orbit",
+      "conclusion": "One genuine forward orbit traces the entire sequence in the sense of sharing a C-member with the sequence at each time.",
+      "definitions": "The tracing comparison belongs to cover C and pairs the n-fold iterate from z with the nth sequence entry.",
+      "dependencies": "The Shadows predicate uses function iteration and open membership. HasShadowing chooses its point witness outside Shadows.",
+      "hypotheses": "The sequence must pass the control-cover test and C must be a finite open cover of the same carrier.",
+      "nonvacuity": "A sequence arising from an exact forward orbit is traced by its own initial point for every observation cover.",
+      "quantifiers": "Once a control pseudo-orbit is given, one point z is chosen before the universal quantifier over n, and the tracing cover member may depend on n.",
+      "scope_and_credit": "Peng’s Definition 1.5 gives the tracing relation on p. 4 and Definition 1.6 supplies one tracing point on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an empty carrier there are no ℕ-indexed point sequences and an empty finite open cover witnesses the cover requirement.",
+      "clause": "finite-cover-shadowing",
+      "conclusion": "The same definition yields the target’s premise for f and one of the existential extension requirements for τ.",
+      "definitions": "Finite covers are represented as finsets of opens together with IsOpenCover. Repeated members of a family leave both membership tests unchanged.",
+      "dependencies": "HasShadowing calls PseudoOrbit with D and Shadows with C and uses IsOpenCover to enforce their underlying covering property.",
+      "hypotheses": "C is required to cover the carrier and D must also cover it. The source and extension both separately supply continuity of their self-maps.",
+      "nonvacuity": "On an inhabited carrier the universal sequence assertion sees actual orbits, and for the one-point system every sequence is traced by its unique point.",
+      "quantifiers": "For each finite open cover C there exists a finite open cover D chosen before all sequences, and each D-pseudo-orbit has a tracing point for C.",
+      "scope_and_credit": "Peng adopts Good and Meddaugh’s finite-open-cover formulation in §1.1 on pp. 4–5 and applies it to both systems in Question 5.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41a6351420b19bc8bfebfac5821eaae2f443bec8c82efdbb8f20bbb80538a6b0",
+  "repository": "lean4human/L4H-20261210-062923-1B5C-Peng51ZeroDimensionalShadowingExtension",
+  "reviewer_operation": "site-review-WOhy6_OUk18foalncGeGy9wKGb1ha4WVUppZnX6bM08",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the entire question on p. 21, the source and factor conventions on p. 4, the clopen-base definition on p. 2 and both parts of Definitions 1.5–1.6. The anchored clauses account for the universally quantified source with continuity and shadowing, the existential compact Hausdorff zero-dimensional shadowing extension, and the continuous onto factor in the stated direction. They also account for both cover quantifiers, all forward times including zero, and one tracing point for the full pseudo-orbit. This matches the positive proposition in the frozen Lean file.",
+  "source_digest": "b29212a8266a53110bf08d99662a1d0b7730587924753c66985ae0531127b841",
+  "target_id": "proposition"
+}
