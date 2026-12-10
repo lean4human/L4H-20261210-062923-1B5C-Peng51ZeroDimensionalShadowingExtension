@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062923-1B5C-Peng51ZeroDimensionalShadowingExtension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every compact Hausdorff dynamical system $(X,f)$ with the shadowing property admit a compact Hausdorff zero-dimensional dynamical system $(Y,g)$ with the shadowing property and a continuous surjection $\\pi:Y\\to X$ satisfying $\\pi\\circ g=f\\circ\\pi$?",
+          "title": "Peng’s Question 5.1 on zero-dimensional shadowing extensions",
+          "value": "The question asks whether shadowing on a compact Hausdorff system always permits a zero-dimensional factor presentation whose extension still has shadowing. Corollary 3.2 establishes that property for compact metric systems."
+        },
+        "zh": {
+          "statement": "对每个具有跟踪性质的紧致 Hausdorff 动力系统 $(X,f)$，是否都存在一个具有跟踪性质的紧致 Hausdorff 零维动力系统 $(Y,g)$ 和连续满射 $\\pi:Y\\to X$，使得 $\\pi\\circ g=f\\circ\\pi$？",
+          "title": "Peng 的零维跟踪扩张问题 5.1",
+          "value": "这个问题考察紧致 Hausdorff 动力系统的跟踪性质能否保证存在仍具有跟踪性质的零维扩张。推论 3.2 在紧致度量情形下建立了这一点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dekui Peng"
+        ],
+        "locator": "§5.1, “The non-metrizable extension problem,” Question 5.1, printed and PDF p. 21.",
+        "path": "README.md",
+        "prior_credit": "Dekui Peng posed Question 5.1 in the general compact Hausdorff setting and proved the compact metric case in Corollary 3.2. The cited TrureTuring declaration refutes the universal compact Hausdorff assertion in Lean.",
+        "revision": "f8e93bed94351343663a00e1db4b0a34e068c603",
+        "sha256": "b29212a8266a53110bf08d99662a1d0b7730587924753c66985ae0531127b841"
+      },
+      "state": "preparing",
+      "target_digest": "6d99e57754fe76799e5590060f4eb05e5624456c5e27b9ae96056943b3c91f50"
+    }
+  }
 }
